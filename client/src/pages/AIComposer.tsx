@@ -73,7 +73,7 @@ const AIComposer = () => {
         }
 
         const scheduledFor = new Date(`${scheduledDate}T${scheduledTime}`).toISOString();
-        setLoading(true);
+        setScheduling(true);
         try {
             await api.post("/api/post", {
                 content: activeScheduler.content,
@@ -91,7 +91,7 @@ const AIComposer = () => {
         } catch (error: any) {
             toast.error(error?.response?.data?.message || error?.message);
         } finally {
-            setLoading(false);
+            setScheduling(false);
         }
     }
 

@@ -12,7 +12,7 @@ const Accounts = () => {
     const [connecting, setConnecting] = useState<string | null>(null)
     const [showPlatformPicker, setShowPlatformPicker] = useState(false)
 
-    const fetchAccounts = async (isSync: false, platform?: string | null, successMsg?: string) => {
+    const fetchAccounts = async (isSync: boolean = false, platform?: string | null, successMsg?: string) => {
         try {
             if (isSync) {
                 const label = platform ? platform.charAt(0).toUpperCase() + platform.slice(1) : "Social Media";
@@ -47,7 +47,7 @@ const Accounts = () => {
             toast.error(`Connection failed: ${decodeURIComponent(errorMsg)}`);
             fetchAccounts();
         } else if (syncNeeded) {
-            fetchAccounts(true, null, "Accouonts synced!")
+            fetchAccounts(true, null, "Acccounts synced!")
         } else {
             fetchAccounts()
         }
@@ -57,7 +57,7 @@ const Accounts = () => {
     const handleConnect = async (platformId: string) => {
         setConnecting(platformId)
         try {
-            const {data} = await api.get(`api/oauth/${platformId}/url`);
+            const {data} = await api.get(`/api/oauth/${platformId}/url`);
             window.location.href = data.url;
         } catch (error: any) {
             toast.error(error?.response?.data?.message || error?.message || `Failed to connect ${platformId}`);
